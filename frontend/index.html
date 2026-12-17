@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediBot — MediCare General Hospital AI Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Opening Landing Page -->
+  <div id="intro-page" class="intro-page">
+    <div class="intro-card">
+      <div class="medibot-logo-wrap" aria-hidden="true">
+        <svg class="medibot-svg-logo" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="medibotGrad" x1="0" y1="0" x2="96" y2="96" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#14b8a6" />
+              <stop offset="100%" stop-color="#0284c7" />
+            </linearGradient>
+          </defs>
+          <rect x="6" y="6" width="84" height="84" rx="24" fill="url(#medibotGrad)" />
+          <path d="M48 24V72M24 48H72" stroke="#ffffff" stroke-width="10" stroke-linecap="round" opacity="0.24" />
+          <path d="M20 50H33L40 34L51 64L59 44L64 50H76" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+      <span class="intro-badge">MediCare General Hospital</span>
+      <h1 class="intro-title">MediBot</h1>
+      <p class="intro-subtitle">
+        Your intelligent hospital assistant for instant doctor lookup, appointment booking,
+        condition diet guidance, hospital policies, and plain-English lab report explanations.
+      </p>
+
+      <div class="intro-features">
+        <button type="button" class="intro-feat" data-open-tab="chat">
+          <strong>AI Chat & Triage</strong>
+          <span>Instant hospital & diet guidance</span>
+        </button>
+        <button type="button" class="intro-feat" data-open-tab="doctors">
+          <strong>Doctors & Slots</strong>
+          <span>8 specialists with live availability</span>
+        </button>
+        <button type="button" class="intro-feat" data-open-tab="appointments">
+          <strong>Appointments</strong>
+          <span>Book or cancel with MED code</span>
+        </button>
+        <button type="button" class="intro-feat" data-open-tab="reports">
+          <strong>Lab Explainer</strong>
+          <span>Upload PDF or paste lab values</span>
+        </button>
+      </div>
+
+      <button id="launch-chatbot-btn" type="button" class="btn btn-primary intro-launch-btn">
+        Open MediBot Chatbot
+      </button>
+      <p class="muted small">24/7 Emergency Helpline: +1 (800) 555-0911</p>
+    </div>
+  </div>
+
+  <!-- Logo Splash Transition (displays MediBot logo first, then opens chatbot) -->
+  <div id="logo-splash" class="logo-splash" hidden aria-live="polite">
+    <div class="splash-inner">
+      <div class="splash-ring">
+        <svg class="medibot-svg-logo splash-logo" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="medibotGradSplash" x1="0" y1="0" x2="96" y2="96" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#14b8a6" />
+              <stop offset="100%" stop-color="#0284c7" />
+            </linearGradient>
+          </defs>
+          <rect x="6" y="6" width="84" height="84" rx="24" fill="url(#medibotGradSplash)" />
+          <path d="M48 24V72M24 48H72" stroke="#ffffff" stroke-width="10" stroke-linecap="round" opacity="0.24" />
+          <path d="M20 50H33L40 34L51 64L59 44L64 50H76" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+      <h2 class="splash-title">MediBot</h2>
+      <p class="splash-text">Launching MediCare AI Chatbot...</p>
+      <div class="splash-bar"><div class="splash-bar-fill"></div></div>
+    </div>
+  </div>
+
+  <div id="app-shell" class="app-shell is-hidden">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <button id="home-logo-btn" type="button" class="brand brand-btn" title="Back to MediBot Welcome Page">
+        <div class="brand-icon" aria-hidden="true">+</div>
+        <div>
+          <h1>MediBot</h1>
+          <p>MediCare General Hospital</p>
+        </div>
+      </button>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <button class="nav-btn active" data-tab="chat">
+          <span class="nav-dot"></span> AI Chat Assistant
+        </button>
+        <button class="nav-btn" data-tab="doctors">
+          <span class="nav-dot"></span> Doctors Directory
+        </button>
+        <button class="nav-btn" data-tab="appointments">
+          <span class="nav-dot"></span> Appointments
+        </button>
+        <button class="nav-btn" data-tab="reports">
+          <span class="nav-dot"></span> Lab Report Explainer
+        </button>
+      </nav>
+
+      <div class="sidebar-card">
+        <h3>24/7 Emergency</h3>
+        <p class="helpline">+1 (800) 555-0911</p>
+        <p class="muted">Life-threatening emergency? Call <strong>911</strong> or go to <strong>Gate 1 (Emergency Bay)</strong>.</p>
+      </div>
+
+      <div class="sidebar-footer">
+        <div id="ai-status-pill" class="status-pill">Checking status...</div>
+        <p class="muted small">OPD Hours: Mon–Sat, 8:30 AM – 6:00 PM</p>
+        <button id="sidebar-exit-btn" type="button" class="btn btn-exit">Exit to Main Page</button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+      <!-- Tab 1: AI Chat -->
+      <section id="tab-chat" class="tab-panel active">
+        <header class="panel-header">
+          <div>
+            <h2>AI Hospital Assistant</h2>
+            <p class="muted">Ask about hospital hours, insurance, doctors, symptoms, or book an appointment in chat.</p>
+          </div>
+          <div class="header-actions">
+            <button id="new-chat-btn" type="button" class="btn btn-secondary">New Chat</button>
+            <button id="chat-exit-btn" type="button" class="btn btn-danger">Exit</button>
+          </div>
+        </header>
+
+        <div class="quick-prompts" aria-label="Quick prompts">
+          <button class="chip" data-prompt="What are the visiting hours and OPD timings?">Visiting Hours</button>
+          <button class="chip" data-prompt="Which insurance plans do you accept?">Accepted Insurance</button>
+          <button class="chip" data-prompt="Show me all Cardiology doctors">Cardiology Doctors</button>
+          <button class="chip" data-prompt="What should sugar patients eat?">Diabetes Diet Tips</button>
+          <button class="chip" data-prompt="I want to book an appointment">Book Appointment</button>
+          <button class="chip" data-prompt="What are the lab and pharmacy timings?">Lab & Pharmacy</button>
+        </div>
+
+        <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
+
+        <form id="chat-form" class="chat-input-bar">
+          <input
+            id="chat-input"
+            type="text"
+            placeholder="Ask MediBot anything (e.g. 'Book with Dr. Ananya Sharma tomorrow at 10:00 AM')..."
+            autocomplete="off"
+            required
+          />
+          <button id="chat-send-btn" type="submit" class="btn btn-primary">Send</button>
+        </form>
+      </section>
+
+      <!-- Tab 2: Doctors Directory -->
+      <section id="tab-doctors" class="tab-panel">
+        <header class="panel-header">
+          <div>
+            <h2>Doctors Directory</h2>
+            <p class="muted">Browse specialists, check clinic days, consultation fees, and book directly.</p>
+          </div>
+        </header>
+
+        <div class="toolbar">
+          <input id="doctor-search" type="search" placeholder="Search by name, specialty, or condition..." />
+          <div id="specialty-filters" class="pill-group"></div>
+        </div>
+
+        <div id="doctors-grid" class="doctors-grid"></div>
+      </section>
+
+      <!-- Tab 3: Appointments -->
+      <section id="tab-appointments" class="tab-panel">
+        <header class="panel-header">
+          <div>
+            <h2>Appointments</h2>
+            <p class="muted">Book a clinic slot or look up and manage an existing appointment.</p>
+          </div>
+        </header>
+
+        <div class="two-col">
+          <!-- Booking Form -->
+          <div class="card">
+            <h3>Book New Appointment</h3>
+            <form id="booking-form" class="stack-form">
+              <label>
+                Select Doctor
+                <select id="book-doctor" required></select>
+              </label>
+
+              <div class="form-row">
+                <label>
+                  Preferred Date
+                  <input id="book-date" type="date" required />
+                </label>
+                <label>
+                  Reason for Visit
+                  <input id="book-reason" type="text" placeholder="e.g. Annual checkup, fever" />
+                </label>
+              </div>
+
+              <div>
+                <span class="field-label">Available Time Slots</span>
+                <div id="slot-picker" class="slot-picker">
+                  <p class="muted small">Select a doctor and date to view available slots.</p>
+                </div>
+                <input id="book-time" type="hidden" required />
+              </div>
+
+              <div class="form-row">
+                <label>
+                  Patient Full Name
+                  <input id="book-name" type="text" placeholder="Jane Doe" required />
+                </label>
+                <label>
+                  Phone Number
+                  <input id="book-phone" type="tel" placeholder="555-234-5678" required />
+                </label>
+              </div>
+
+              <label>
+                Email (optional)
+                <input id="book-email" type="email" placeholder="jane@example.com" />
+              </label>
+
+              <button type="submit" class="btn btn-primary">Confirm Appointment</button>
+              <div id="booking-feedback" class="feedback" hidden></div>
+            </form>
+          </div>
+
+          <!-- Lookup & Manage -->
+          <div class="card">
+            <h3>My Appointments</h3>
+            <form id="lookup-form" class="lookup-bar">
+              <input id="lookup-query" type="text" placeholder="Search by Booking Code (MED-...) or Phone" />
+              <button type="submit" class="btn btn-secondary">Search</button>
+            </form>
+            <div id="appointments-list" class="appointments-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 4: Lab Report Explainer -->
+      <section id="tab-reports" class="tab-panel">
+        <header class="panel-header">
+          <div>
+            <h2>Lab Report Explainer</h2>
+            <p class="muted">Upload a PDF/TXT lab report or paste numeric values for an easy-to-understand breakdown.</p>
+          </div>
+          <button id="load-sample-report" class="btn btn-secondary">Load Sample Report</button>
+        </header>
+
+        <div class="two-col">
+          <div class="card">
+            <h3>Upload or Paste Report</h3>
+            <form id="report-form" class="stack-form">
+              <label class="file-drop">
+                <span>Upload PDF or TXT file (optional)</span>
+                <input id="report-file" type="file" accept=".pdf,.txt" />
+              </label>
+
+              <label>
+                Or Paste Report Text
+                <textarea
+                  id="report-text"
+                  rows="10"
+                  placeholder="Example:&#10;Hemoglobin: 11.2 g/dL&#10;WBC: 7.4 K/uL&#10;Fasting Glucose: 114 mg/dL&#10;Total Cholesterol: 215 mg/dL&#10;TSH: 2.1 mIU/L"
+                ></textarea>
+              </label>
+
+              <button id="analyze-report-btn" type="submit" class="btn btn-primary">Analyze Report</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3>Report Analysis</h3>
+            <div id="report-results" class="report-results">
+              <p class="muted">Your structured biomarker summary and plain-language explanation will appear here.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
